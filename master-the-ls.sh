@@ -1,2 +1,2 @@
 #!/bin/bash
-ls -ltu --group-directories-first --indicator-style=slash --ignore=".*" | tr '\n' ',' | sed 's/,$/\n/'
+ls -tu --ignore=".*" --indicator-style=slash | tr '\n' ',' | sed 's/,$/\n/'
