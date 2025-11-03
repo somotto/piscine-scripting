@@ -1,2 +1,2 @@
 #!/bin/bash
-echo "Hello 01-user!"
+echo "Hello somotto!"
