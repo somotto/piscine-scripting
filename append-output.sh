@@ -1,2 +1,2 @@
 #!/bin/bash
-cat songs.txt | grep ' - ' >> result.txt
+cat songs.txt | grep ' - J ' >> result.txt
