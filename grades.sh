@@ -14,18 +14,19 @@ fi
 
 num_students=$1
 
-# --- Loop through each student ---
 for ((i=1; i<=num_students; i++)); do
   read -p "Student Name #$i: " name
   read -p "Student Grade #$i: " grade
 
-  # --- Validate grade ---
+  # Trim whitespace
+  grade=$(echo "$grade" | tr -d '[:space:]')
+
+  # Validate numeric and within 0–100
   if ! [[ "$grade" =~ ^[0-9]+$ ]] || [ "$grade" -gt 100 ]; then
     >&2 echo "Error: The grade '$grade' is not a valid input. Only numerical grades between 0 and 100 are accepted."
     exit 1
   fi
 
-  # --- Evaluate grade ---
   if [ "$grade" -ge 90 ]; then
     echo "$name: You did an excellent job!"
   elif [ "$grade" -ge 70 ]; then
